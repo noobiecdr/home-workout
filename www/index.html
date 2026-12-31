@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b17">
+  <title>HOME WORKOUT</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="HOME WORKOUT">
+        <span class="brand-mark">H</span><span>HOME<span class="muted">WORKOUT</span></span>
+      </a>
+      <span class="today" id="todayLabel"></span>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">YOUR ROUTINE, YOUR PACE</p>
+          <h1>Latihan kecil.<br><em>Konsisten setiap hari.</em></h1>
+          <p class="sub">Bangun kebiasaan bergerak dengan program yang bisa kamu atur sendiri.</p>
+          <button class="primary" id="startToday">Mulai sesi hari ini <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="figure"><span class="head"></span><span class="torso"></span><span class="arm left"></span><span class="arm right"></span><span class="leg left"></span><span class="leg right"></span></div>
+          <span class="art-label">MOVE<br>BETTER</span>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat panel"><span class="stat-icon">◷</span><small>PROGRAM</small><strong id="programLength">Belum diatur</strong><span class="stat-note">durasi pilihanmu</span></article>
+        <article class="stat panel"><span class="stat-icon">✓</span><small>SESI SELESAI</small><strong id="completedCount">0</strong><span class="stat-note">total tercatat</span></article>
+        <article class="stat panel"><span class="stat-icon">✦</span><small>KONSISTENSI</small><strong id="streakCount">0 hari</strong><span class="stat-note">hari aktif berurutan</span></article>
+      </section>
+
+      <section class="section-head"><div><p class="eyebrow">BUILD YOUR PLAN</p><h2>Atur program latihan</h2></div><span class="step-pill">01 / SETUP</span></section>
+      <section class="panel planner">
+        <div class="form-grid">
+          <label>Nama program<input id="planName" maxlength="32" value="My Home Workout" placeholder="Contoh: My Home Workout"></label>
+          <label>Durasi program<select id="durationUnit"><option value="weeks">Minggu</option><option value="days">Hari</option></select><input id="durationValue" type="number" min="1" max="52" value="8"></label>
+          <label>Hari latihan per minggu<select id="daysPerWeek"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+          <label>Peralatan<select id="equipment"><option value="bodyweight">Tanpa alat</option><option value="basic">Alat sederhana</option><option value="both" selected>Keduanya</option></select></label>
+        </div>
+        <div class="field-block">
+          <div class="field-title"><span>Bagian tubuh yang ingin dilatih</span><small>Pilih satu atau beberapa</small></div>
+          <div class="body-options" id="bodyOptions">
+            <button class="body-chip selected" data-body="upper">Upper body <small>Dada · Bahu · Lengan · Punggung</small></button>
+            <button class="body-chip" data-body="core">Core <small>Otot inti & stabilitas</small></button>
+            <button class="body-chip" data-body="lower">Lower body <small>Kaki · Pinggul · Glutes</small></button>
+            <button class="body-chip" data-body="full">Full body <small>Kombinasi seluruh tubuh</small></button>
+          </div>
+        </div>
+        <div class="field-block">
+          <div class="field-title"><span>Gambaran area latihan</span><small>Ilustrasi edukatif, bukan prediksi bentuk tubuh</small></div>
+          <div class="anatomy-wrap">
+            <div class="anatomy" aria-label="Ilustrasi area tubuh">
+              <svg viewBox="0 0 260 260" role="img" aria-label="Siluet tubuh sederhana">
+                <circle cx="130" cy="34" r="19" class="skin"/>
+                <path d="M108 58 Q130 50 152 58 L164 112 L151 125 L148 166 L112 166 L109 125 L96 112Z" class="muscle upper"/>
+                <path d="M100 65 L78 78 L56 137 L68 143 L94 101 M160 65 L182 78 L204 137 L192 143 L166 101" class="muscle upper" />
+                <path d="M113 165 L147 165 L151 211 L143 247 L128 247 L126 199 L122 247 L107 247 L109 211Z" class="muscle lower"/>
+                <path d="M109 125 L151 125 L148 166 L112 166Z" class="muscle core"/>
+              </svg>
+              <div class="legend"><span><i class="dot upper-dot"></i>Upper</span><span><i class="dot core-dot"></i>Core</span><span><i class="dot lower-dot"></i>Lower</span></div>
+            </div>
+            <p id="bodyHint">Pilih area di atas untuk menyorot kelompok otot yang menjadi fokus program. Latihan tetap dibuat seimbang dan diselingi pemulihan.</p>
+          </div>
+        </div>
+        <div class="actions"><button class="primary" id="savePlan">Simpan program <span>→</span></button><span id="saveMessage" role="status"></span></div>
+      </section>
+
+      <section class="section-head"><div><p class="eyebrow">TODAY'S SESSION</p><h2>Rencana latihan</h2></div><span class="step-pill" id="sessionTag">BELUM ADA PROGRAM</span></section>
+      <section class="panel session-panel" id="sessionPanel">
+        <div class="empty-state"><div class="empty-icon">＋</div><h3>Programmu dimulai di sini</h3><p>Simpan pengaturan program untuk melihat sesi latihan yang disarankan.</p></div>
+      </section>
+
+      <section class="section-head"><div><p class="eyebrow">STAY ON TRACK</p><h2>Perjalanan konsistensi</h2></div></section>
+      <section class="panel progress-panel">
+        <div class="progress-top"><div><strong id="progressTitle">Belum ada program aktif</strong><p id="progressCaption">Buat program untuk mulai mencatat sesi.</p></div><strong id="progressPercent">0%</strong></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <div class="calendar" id="calendar"></div>
+      </section>
+    </main>
+    <footer>HOME WORKOUT <span>•</span> Move with care. Rest is part of progress.</footer>
+  </div>
+  <dialog id="sessionDialog">
+    <form method="dialog" class="dialog-card">
+      <button class="close" aria-label="Tutup">×</button>
+      <p class="eyebrow">SESSION GUIDE</p><h2 id="dialogTitle">Latihan hari ini</h2>
+      <p class="sub">Lakukan dengan gerakan terkontrol. Hentikan jika terasa sakit atau tidak nyaman.</p>
+      <div id="exerciseList" class="exercise-list"></div>
+      <button class="primary" id="completeSession" type="button">Tandai sesi selesai ✓</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

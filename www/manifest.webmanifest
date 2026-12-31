@@ -1,0 +1,9 @@
+{
+  "name": "HOME WORKOUT",
+  "short_name": "Workout",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b120f",
+  "theme_color": "#101b17",
+  "description": "Program latihan rumah dan pelacak konsistensi."
+}

@@ -1,0 +1,6 @@
+{
+  "appId": "id.homeworkout.app",
+  "appName": "HOME WORKOUT",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
